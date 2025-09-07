@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryuva - Automated Palak Leaf Cutting & Bundling Machine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --text: #333;
+            --text-light: #666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        header.sticky {
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Logo Container Styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .company-logo {
+            height: 6cqmax;
+            width: auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font: weight 1200px;;
+            color: var(--primary-dark);
+        }
+        
+        .logo span {
+            color: var(--primary-dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section with Background Image */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: url('https://img.freepik.com/premium-photo/farm-mountains_987032-38803.jpg') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #eee;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        /* About Us Section with Background Image */
+        .about-us {
+            background:  url('https://wallup.net/wp-content/uploads/2019/09/11751-green-nature-grass-bokeh-blurred-background.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+        
+        .origin-story {
+            background: linear-gradient(135deg, #ecedf0 0%, #ebedeb 100%);
+            margin-bottom: 60px;
+            text-align: center;
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .origin-story h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        
+        .origin-story p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+        
+        /* Problem Solution Section */
+        .problem-solution {
+            background: var(--background);
+            padding: 60px 0;
+        }
+        
+        .ps-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .problem-box, .solution-box {
+            flex: 1;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .problem-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left: 5px solid #f44336;
+        }
+        
+        .solution-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .problem-box h2, .solution-box h2 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .problem-box h2 i {
+            color: #f44336;
+        }
+        
+        .solution-box h2 i {
+            color: var(--primary);
+        }
+        
+        .problem-list, .solution-list {
+            list-style: none;
+        }
+        
+        .problem-list li, .solution-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .problem-list i {
+            color: #f44336;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .solution-list i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        /* Vision Mission Section - Updated to white*/
+        .vision-mission {
+            background: linear-gradient(rgba(4, 225, 15, 0.9), rgba(10, 52, 12, 0.918)), url('https://images.unsplash.com/photo-1625246335526-8715e6d3c9f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .vm-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .vision-box, .mission-box {
+            flex: 1;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        
+        .vision-box h2, .mission-box h2 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        /* Focus Areas */
+        .focus-areas {
+            margin-top: 60px;
+        }
+        
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .focus-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .focus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .focus-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .focus-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: var(--primary-dark);
+        }
+        
+        .team-grid {
+    display: flex;
+    justify-content: center;   /* center only the group */
+    gap: 30px;
+    flex-wrap: wrap;
+}
+/* Team Section */
+.team-grid {
+    display: flex;
+    justify-content: center;   /* center only the group */
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #19c021f6, #ebd753e1); /* light green theme */
+}
+
+.team-grid .team-card {
+    flex: 0 0 280px;   /* fix card width */
+}
+
+.team-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.team-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 5px solid rgba(76, 175, 80, 0.2);
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    margin-bottom: 5px;
+    font-size: 22px;
+    color: var(--primary-dark);
+}
+
+.team-role {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.team-exp {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ---- Social Media Icons ---- */
+.team-social {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.team-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: #ffffff;  /* default white background */
+    color: #333;          /* default dark icon */
+    transition: all 0.3s ease;
+}
+
+/* Hover effects */
+
+/* LinkedIn Hover */
+.team-social a.linkedin:hover {
+    background: #0A66C2;
+    color: #fff;
+}
+
+/* Instagram Hover with gradient */
+.team-social a.instagram:hover {
+    background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    color: #fff;
+}
+
+/* General hover scaling */
+.team-social a:hover {
+    transform: scale(1.1);
+}
+        
+   /* Advisory Board Styles - Attractive Green Theme */
+.advisors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    
+}
+
+.advisor-card {
+    background: linear-gradient(135deg, #aeeeb4, #96e3e6); /* soft green gradient */
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    text-align: center;
+    padding: 28px;
+    position: relative;
+    border: 1px solid rgba(76, 175, 80, 0.15);
+}
+
+.advisor-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(76, 175, 80, 0.25);
+    background: linear-gradient(135deg, #dcedc8, #f1f8e9); /* brighter hover */
+}
+
+.advisor-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 18px;
+    border: 6px solid rgba(76, 175, 80, 0.3);  /* bold green ring */
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.advisor-card:hover .advisor-image {
+    transform: scale(1.05) rotate(-2deg); /* playful effect */
+}
+
+.advisor-name {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+.advisor-title {
+    color: #43a047;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.advisor-credentials {
+    color: #558b2f;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.advisor-divider {
+    height: 2px;
+    background: rgba(76, 175, 80, 0.25);
+    margin: 15px auto;
+    width: 60%;
+    border-radius: 2px;
+}
+
+.advisor-detail {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #33691e;
+}
+        
+        /* Advisory Board Styles - Green Theme */
+.advisors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.advisor-card {
+    background: linear-gradient(135deg, #f1f8f4, #ffffff);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    text-align: center;
+    padding: 28px;
+    border: 1px solid rgba(76, 175, 80, 0.15);
+    position: relative;
+    overflow: visible; /* important: prevents image clipping */
+}
+
+.advisor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(76, 175, 80, 0.25);
+    background: linear-gradient(135deg, #e0f2f1, #f9fef9);
+}
+
+.advisor-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 18px;
+    border: 6px solid rgba(76, 175, 80, 0.3);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.2);
+    position: relative;
+    z-index: 2; /* ensures image is above card background */
+    background: #fff;
+}
+
+.advisor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.advisor-name {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+.advisor-title {
+    color: #43a047;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.advisor-credentials {
+    color: #558b2f;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.advisor-divider {
+    height: 2px;
+    background: rgba(76, 175, 80, 0.25);
+    margin: 15px auto;
+    width: 60%;
+    border-radius: 2px;
+}
+
+.advisor-detail {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #33691e;
+}
+
+.advisor-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #2e7d32;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.advisor-link:hover {
+    background: #1b5e20;
+}
+
+        
+        /* LinkedIn Button Styles */
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0077b5;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-btn:hover {
+            background: #005582;
+            transform: translateY(-2px);
+        }
+        
+        .linkedin-btn i {
+            margin-right: 8px;
+        }
+        
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, rgba(8, 125, 20, 0.947) 0%, rgba(66, 216, 76, 0.955) 100%);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            height: 300px;
+            perspective: 1000px;
+        }
+        
+        .testimonial-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .testimonial-card:hover .testimonial-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .testimonial-front, .testimonial-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-front {
+            background-color: var(--white);
+            color: var(--text);
+        }
+        
+        .testimonial-back {
+            background-color: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .testimonial-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary);
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .gallery-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .gallery-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .gallery-nav:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .gallery-prev {
+            left: 15px;
+        }
+        
+        .gallery-next {
+            right: 15px;
+        }
+        
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+/* Contact Section Background */
+#contact {
+    background: linear-gradient(135deg, rgba(108, 232, 226, 0.947) 0%, rgba(235, 220, 146, 0.955) 100%);
+    padding: 60px 0;
+    color: #f0ec0cf2;
+};
+
+/* Black blur overlay */
+.section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* black overlay */
+    backdrop-filter: blur(6px);     /* blur effect */
+    z-index: 1;
+}
+
+/* To ensure your content appears above the overlay */
+.section > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Grid layout */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 50px;
+    align-items: start;
+}
+
+/* Info styling */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* Transparent Form */
+.contact-form {
+   
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(231, 225, 225, 0.897);
+    color: #fff;
+}<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+/* Inputs */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-control {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    color: #000;
+}
+textarea.form-control {
+    min-height: 30px;
+    resize: vertical;
+}
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 5px #4caf50;
+}
+
+/* Button */
+.btn {
+    background: #4caf50;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    
+}
+.btn:hover {
+    background: #43a047;
+}
+        
+       /* Footer */
+footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 60px 0 30px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--secondary);
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #ccc;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+    padding-left: 5px;
+}
+
+/* ✅ Updated Social Links */
+.footer-col .social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-col .social-links a {
+    display: inline-block;
+    margin: 0 8px;
+    font-size: 22px;
+    color: white;  /* default white */
+    transition: color 0.3s ease;
+}
+
+/* LinkedIn Hover */
+.footer-col .social-links a[href*="linkedin"]:hover {
+    color: #0A66C2; /* LinkedIn blue */
+}
+
+/* Instagram Hover */
+.footer-col .social-links a[href*="instagram"]:hover {
+    color: #E1306C; /* Instagram pink */
+}
+
+/* Optional: Instagram gradient hover */
+.footer-col .social-links a[href*="instagram"]:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, 
+                #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 45px;
+            }
+            
+            .ps-container, .vm-container {
+                flex-direction: column;
+            }
+            
+            .gallery-slide img {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-content {
+                text-align: center;
+                margin: 0 auto;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .gallery-slide img {
+                height: 300px;
+            }
+            
+            .gallery-nav {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .advisors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile responsiveness for logo */
+            .company-logo {
+                height: 30px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="Aryuva Logo" class="company-logo">
+                <a href="#" class="logo">Aryu<span>va</span></a>
+            </div>
+            
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#advisory-board">Advisory Board</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Revolutionizing Agriculture with IoT</h1>
+                <p>Automated cutting and bundling solutions that reduce labor costs by 40% and improve quality for farmers.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Request Demo</a>
+                    <a href="#about-us" class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-us" id="about-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn about our journey, vision and mission</p>
+            </div>
+            
+            
+            <div class="origin-story">
+                <h2>Our Origin Story</h2>
+                <p>ARYUVA Pvt Ltd was founded with a vision to revolutionize agricultural automation. With expertise in robotics and sustainable farming, our team identified key challenges in traditional harvesting. By integrating advanced automation, ARYUVA aims to enhance efficiency while promoting sustainability in modern agriculture.</p>
+                
+                <p>ARYUVA is a pioneering startup dedicated to transforming the agricultural sector through innovative Internet of Things (IoT) applications. Founded by Dr. Udaya Sri Kakarla, ARYUVA aims to address the challenges faced by farmers and enhance the efficiency of agricultural harvesting.</p>
+            </div>
+            
+            <!-- Problem & Solution Section -->
+            <div class="problem-solution">
+                <div class="section-title">
+                    <h2>Problem & Solution</h2>
+                    <p>Addressing the challenges in palak harvesting</p>
+                </div>
+                
+                <div class="ps-container">
+                    <div class="problem-box">
+                        <h2><i class="fas fa-exclamation-circle"></i> The Problem</h2>
+                        <ul class="problem-list">
+                            <li><i class="fas fa-times-circle"></i> Manual bundling is labor-intensive and time-consuming</li>
+                            <li><i class="fas fa-times-circle"></i> Inconsistent bundle quality leads to rejections</li>
+                            <li><i class="fas fa-times-circle"></i> Physical strain on farmers during peak season</li>
+                            <li><i class="fas fa-times-circle"></i> Labor scarcity and increasing costs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-box">
+                        <h2><i class="fas fa-check-circle"></i> Our Solution</h2>
+                        <ul class="solution-list">
+                            <li><i class="fas fa-check"></i> Automated cutting and bundling machine</li>
+                            <li><i class="fas fa-check"></i> Consistent bundle quality and size</li>
+                            <li><i class="fas fa-check"></i> Reduces labor costs by 40%</li>
+                            <li><i class="fas fa-check"></i> IoT-enabled for quality monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vision & Mission Section -->
+            <div class="vision-mission">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Vision & Mission</h2>
+                        <p>Our guiding principles</p>
+                    </div>
+                    
+                    <div class="vm-container">
+                        <div class="vision-box">
+                            <h2><i class="fas fa-eye"></i> Our Vision</h2>
+                            <p>ARYUVA Pvt Ltd is a pioneering startup dedicated to transforming the agricultural sector through innovative Internet of Things (IoT) applications. We envision a future where farming is efficient, sustainable, and profitable for all farmers through the power of automation and technology.</p>
+                            
+                            <p>We aim to revolutionize agricultural harvesting with IoT technology, making a significant advancement in the industry by integrating smart solutions that address real-world challenges.</p>
+                        </div>
+                        
+                        <div class="mission-box">
+                            <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+                            <p>ARYUVA is committed to developing innovative solutions that address the challenges faced by farmers. Our mission is to enhance the efficiency of agricultural harvesting through cutting-edge IoT technology and automation systems.</p>
+                            
+                            <p>We strive to create sustainable farming practices that reduce labor costs, improve crop quality, and increase profitability for farmers of all scales through our automated harvesting systems and water management innovations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="focus-areas">
+                <div class="section-title">
+                    <h2>Our Focus Areas</h2>
+                    <p>Innovative solutions for modern agriculture</p>
+                </div>
+                
+                <div class="focus-grid">
+                    <div class="focus-card">
+                        <div class="focus-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Automated Harvesting Systems</h3>
+                        <p>Utilizing advanced robotics and artificial intelligence to perform crop harvesting with minimal human intervention, increasing efficiency and reducing labor costs.</p>
+                    </div>
+                    
+                    <div class="focus-card">
+                        <div class="focus-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Smart Water Management</h3>
+                        <p>Innovating water management through advanced sensors that collect real-time data to optimize water use and ensure sustainability in agricultural practices.</p>
+                    </div>
+                    
+                    <div class="focus-card">
+                        <div class="focus-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <h3>IoT Integration</h3>
+                        <p>Revolutionizing agricultural harvesting with IoT technology, enabling real-time monitoring, data collection, and precision farming techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+<section id="team">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Team</h2>
+            <p>The passionate minds behind Aryuva</p>
+        </div>
+        <div class="team-grid">
+
+            <!-- Udaya Sri -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="uday.jpg" alt="Dr. Udaya Sri Kakarla">
+                </div>
+                <h3>Dr. Udaya Sri Kakarla</h3>
+                <p class="team-role">Founder & Director</p>
+                <p class="team-exp">Doctorate, 15 years experience</p>
+                <p>Visionary leader with extensive expertise in agricultural technology and innovation.</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/udayasrikakarla?igsh=dXphcjdxbTVtM3lo" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/dr-udaya-sri-kakarla-36986b125?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Yugendhar -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="yu.jpg" alt="Kasula Yugendhar">
+                </div>
+                <h3>Kasula Yugendhar</h3>
+                <p class="team-role">Chief Executive Officer</p>
+                <p class="team-exp">Graduated, 2 years experience</p>
+                <p>Business strategist focused on market expansion and farmer community engagement.</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/kasulayugendhar?igsh=MXhmcG56cDI4MjNnbA==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/kasula-yugendhar-961417292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Rakesh -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="rk.jpg" alt="Appala Rakesh Goud">
+                </div>
+                <h3>Appala Rakesh Goud</h3>
+                <p class="team-role">Co-Founder & Director</p>
+                <p class="team-exp">Graduated, 2 years experience</p>
+                <p>Technical expert specializing in mechanical design and agricultural automation systems.</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/lucky_rs_390?igsh=bnEzY250aTE5dzg4&utm_source=qr" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/rakesh-goud-appala-153641284?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Yuvaraju -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="yuvar photo.jpg" alt="Kethavath yuvaraju">
+                </div>
+                <h3>Kethavath yuvaraju</h3>
+                <p class="team-role">Team lead</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/bittuyuna?igsh=MWNkczR6dG94b3lxNQ==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/kethavath-yuvaraju-4086ab348?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            
+            <!-- Shradha -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="shradha photo.jpg" alt="Jalnil Shradha Shekhar">
+                </div>
+                <h3>Jalnil Shradha Shekhar</h3>
+                <p class="team-role">Team lead</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/shradh._zz?igsh=MWZvanBtMXRkZjdldg==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/shradha-jalnil-967878311" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Alekhya -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="alekhya photo.jpg" alt="Kumba Alekhya Naga Bindu">
+                </div>
+                <h3>Kumba Alekhya Naga Bindu</h3>
+                <p class="team-role">Social Media</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/alekhya___anu70?igsh=bXV6NGR5NGphZGU0" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/kumba-alekhya-787487313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Madhusudhan -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="madhu photo.jpg" alt="Myakalonibavi Madhusudhan">
+                </div>
+                <h3>Myakalonibavi Madhusudhan</h3>
+                <p class="team-role">Social Media</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/madhusudhan717?igsh=MXcxNDcwOTRkcGx2Mw==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/madhusudhan-m-42873931a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Namratha -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="namrathaphoto.jpg" alt="K.Namratha">
+                </div>
+                <h3>K.Namratha</h3>
+                <p class="team-role">Research</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/namratha._.kodela?igsh=MTFwY2Nmajl0cWF4dA==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/namratha-kodela-51a52a348" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Sanjeevani -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="sanjeevani photo.jpg" alt="B.Sanjeevani">
+                </div>
+                <h3>B.Sanjeevani</h3>
+                <p class="team-role">Research</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/sanju_reddy_2426?igsh=Z2ZnMjN6d2hobWYz" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/b-sanjeevani-02b85a320" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Anand -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="anand photo.jpg" alt="R.Anand">
+                </div>
+                <h3>R.Anand</h3>
+                <p class="team-role">Research</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/its_official_anand_07?" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/anand-rathod-626012348?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Akanksha -->
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="ak.jpg" alt="C.Akanksha">
+                </div>
+                <h3>C.Akanksha</h3>
+                <p class="team-role">Finance</p>
+                <div class="team-social">
+                    <a href="https://www.instagram.com/ak.anksha3526?igsh=MXVqMmo1a3F5M2duZQ==" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/akanksha-cheguri-540b6a31a" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Advisory Board Section -->
+    <section class="advisory-board" id="advisory-board">
+        <div class="container">
+            <div class="section-title">
+                <h2>Advisory Board</h2>
+                <p>Industry experts guiding our vision and strategy</p>
+            </div>
+            
+            <div class="advisors-grid">
+                <!-- Advisor 1 -->
+                <div class="advisor-card">
+                    <div class="advisor-image">
+                        <img src="ro.jpg" alt="Dr. Rohit Kandakatla">
+                    </div>
+                    <h3 class="advisor-name">Dr. Rohit Kandakatla</h3>
+                    <p class="advisor-title">Engineering Education Director</p>
+                    <p class="advisor-credentials">PhD, Engineering Education</p>
+                    <div class="advisor-divider"></div>
+                    <p class="advisor-detail">Director - KG Reddy College of Engineering</p>
+                    <p class="advisor-detail">Adjunct Faculty - Centre for Engineering Education Research: KLE Technological University</p>
+                    <a href="https://www.linkedin.com/in/rohitkandakatla?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin-btn">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a>
+                </div>
+                
+                <!-- Advisor 2 -->
+                <div class="advisor-card">
+                    <div class="advisor-image">
+                        <img src="somalla.jpg" alt="Mr. Suresh Somalla">
+                    </div>
+                    <h3 class="advisor-name">Mr. Suresh Somalla</h3>
+                    <p class="advisor-title">Chief Executive Officer</p>
+                    <p class="advisor-credentials">Technology Strategy Expert</p>
+                    <div class="advisor-divider"></div>
+                    <p class="advisor-detail">Head of Innovation, KASE - Leading technology innovation initiatives</p>
+                    <p class="advisor-detail">Specializes in developing strategic innovation frameworks for agricultural technology</p>
+                    <a href="https://www.linkedin.com/in/somalla-suresh-7456b54b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin-btn">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a>
+                </div>
+                
+                <!-- Advisor 3 -->
+                <div class="advisor-card">
+                    <div class="advisor-image">
+                        <img src="dinesh.jpg" alt="Mr. Dinesh Ch">
+                    </div>
+                    <h3 class="advisor-name">Mr. Dinesh Ch</h3>
+                    <p class="advisor-title">Co-Founder</p>
+                    <p class="advisor-credentials">Food & Beverage Industry Expert</p>
+                    <div class="advisor-divider"></div>
+                    <p class="advisor-detail">Co-Founder of TinyTreat's FnB - Revolutionizing the food and beverage industry</p>
+                    <p class="advisor-detail">Brings extensive experience in F&B operations and market expansion strategies</p>
+                    <a href="#" target="_blank" class="linkedin-btn">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+                <p>See our machine in action</p>
+            </div>
+
+            <div class="gallery-container">
+                <div class="gallery-slides" id="gallery-slides">
+                    <div class="gallery-slide">
+                        <img src="work.jpg" alt="Machine Front View">
+                        <div class="gallery-caption">Front view of our automated palak cutting machine</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="one.jpg" alt="Machine Front View">
+                        <div class="gallery-caption">Front view of our automated palak cutting machine</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="two.jpg" alt="Machine Side View">
+                        <div class="gallery-caption">Side view showing the precision cutting mechanism</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="three.jpg" alt="Machine Working">
+                        <div class="gallery-caption">Our machine in operation at a farm</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="four.jpg" alt="Bundling Process">
+                        <div class="gallery-caption">Automated bundling process for consistent results</div>
+                    </div>
+                     <div class="gallery-slide">
+                        <img src="five.jpg" alt="Bundling Process">
+                        <div class="gallery-caption">Automated bundling process for consistent results</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-nav gallery-prev" id="gallery-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="gallery-nav gallery-next" id="gallery-next">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-dots" id="gallery-dots">
+                <div class="gallery-dot active" data-index="0"></div>
+                <div class="gallery-dot" data-index="1"></div>
+                <div class="gallery-dot" data-index="2"></div>
+                <div class="gallery-dot" data-index="3"></div>
+                <div class="gallery-dot" data-index="4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimonials</h2>
+                <p>What farmers and experts say about our solution</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-inner">
+                        <div class="testimonial-front">
+                            <div class="testimonial-avatar">
+                                <img src="farmer.webp" alt="Farmer">
+                            </div>
+                            <h3>Farmer</h3>
+                            <p>Palak Farmer</p>
+                            <p><i>Click to see testimonial</i></p>
+                        </div>
+                        <div class="testimonial-back">
+                            <h3>Farmer</h3>
+                            <p>"This machine has changed my farming business. I've reduced my labor costs by 40% and the quality of my bundles has improved significantly. Buyers are now paying premium prices for my produce."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-inner">
+                        <div class="testimonial-front">
+                            <div class="testimonial-avatar">
+                                <img src="EXPERT.jpeg" alt="Agricultural Expert">
+                            </div>
+                            <h3>Expert</h3>
+                            <p>Agricultural Expert</p>
+                            <p><i>Click to see testimonial</i></p>
+                        </div>
+                        <div class="testimonial-back">
+                            <h3>Expert</h3>
+                            <p>"The Aryuva machine addresses a critical gap in small-scale farming technology. Its innovative approach to automating delicate harvesting processes sets a new standard for affordable agricultural innovation."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-inner">
+                        <div class="testimonial-front">
+                            <div class="testimonial-avatar">
+                                <img src="FPO.jpg" alt="FPO Representative">
+                            </div>
+                            <h3>organization</h3>
+                            <p>FPO Representative</p>
+                            <p><i>Click to see testimonial</i></p>
+                        </div>
+                        <div class="testimonial-back">
+                            <h3>organization</h3>
+                            <p>"Our Farmer Producer Organization has been looking for solutions like Aryuva for years. The machine has not only improved efficiency but also helped standardize quality across our member farms, increasing our bargaining power in the market."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>Reach out to us for demonstrations or inquiries</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>16-11-16/D/B/2
+Plot No: 172
+Flat : 102
+ Sripuram Colony,  Amberpet,
+Hyderabad,Telangana.
+500036</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>9490116270
+</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>aryuva@kgr.ac.in</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Business Hours</h3>
+                            <p>Monday - Saturday: 9AM - 4PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Aryuva</h3>
+                    <p>Transforming agricultural practices through innovative automation solutions for small and medium-scale farmers.</p>
+                    <div class="social-links">
+
+                        <a href="https://www.instagram.com/_aryuva_?igsh=MXFxbXR6b3BpcTQ5Mw==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/aryuva-agritech/"target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about-us">About Us</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#advisory-board">Advisory Board</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Palak Cutting Machine</a></li>
+                        <li><a href="#">Bundling System</a></li>
+                        <li><a href="#">IoT Monitoring</a></li>
+                        <li><a href="#">Support Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to get updates on our latest developments and offerings.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Aryuva. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simple form validation
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+        }
+        
+        // Gallery Functionality
+        const gallerySlides = document.getElementById('gallery-slides');
+        const galleryPrev = document.getElementById('gallery-prev');
+        const galleryNext = document.getElementById('gallery-next');
+        const galleryDots = document.querySelectorAll('.gallery-dot');
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.gallery-slide').length;
+        
+        // Function to update gallery
+        function updateGallery() {
+            gallerySlides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update active dot
+            galleryDots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Next slide
+        galleryNext.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateGallery();
+        });
+        
+        // Previous slide
+        galleryPrev.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        });
+        
+        // Click on dots
+        galleryDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.getAttribute('data-index'));
+                updateGallery();
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateGallery();
+        }, 5000);
+
+        // Animation for advisor cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const advisorCards = document.querySelectorAll('.advisor-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            advisorCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
